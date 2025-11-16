@@ -53,6 +53,41 @@
         <router-view />
       </el-main>
     </el-container>
+
+    <!-- 主题控制按钮 -->
+    <div v-if="authStore.isLoggedIn" class="theme-controls">
+      <el-button 
+        circle 
+        size="large"
+        :type="themeStore.musicEnabled ? 'primary' : 'info'"
+        @click="themeStore.toggleMusic()"
+        class="control-btn music-btn"
+        title="音乐开关"
+      >
+        <el-icon :size="20">
+          <component :is="themeStore.musicEnabled ? 'VideoPlay' : 'VideoPause'" />
+        </el-icon>
+      </el-button>
+      
+      <el-dropdown trigger="click" @command="themeStore.switchTheme">
+        <el-button 
+          circle 
+          size="large"
+          type="warning"
+          class="control-btn theme-btn"
+          title="切换主题"
+        >
+          <el-icon :size="20"><Brush /></el-icon>
+        </el-button>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item command="theme1">🌿 清新自然</el-dropdown-item>
+            <el-dropdown-item command="theme2">💎 科技蓝调</el-dropdown-item>
+            <el-dropdown-item command="theme3">🌙 温暖夜色</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+    </div>
   </div>
 </template>
 
@@ -61,6 +96,7 @@ import { ref, watch, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
 import { useAuthStore } from './stores/auth';
+import { useThemeStore } from './stores/theme';
 
 export default {
   name: 'App',
@@ -68,6 +104,7 @@ export default {
     const route = useRoute();
     const router = useRouter();
     const authStore = useAuthStore();
+    const themeStore = useThemeStore();
     const activeMenu = ref(route.path);
 
     watch(() => route.path, (newPath) => {
@@ -83,11 +120,14 @@ export default {
     onMounted(() => {
       // 初始化认证状态
       authStore.initAuth();
+      // 初始化主题
+      themeStore.initTheme();
     });
 
     return {
       activeMenu,
       authStore,
+      themeStore,
       handleLogout
     };
   }
@@ -95,10 +135,23 @@ export default {
 </script>
 
 <style>
+:root {
+  --primary-color: #409EFF;
+  --bg-color: #f5f7fa;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+body {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  transition: background-image 0.5s ease-in-out;
 }
 
 #app {
@@ -114,10 +167,11 @@ export default {
 }
 
 .el-header {
-  background-color: #409eff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  padding: 0 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 0 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  height: 70px;
 }
 
 .header-content {
@@ -125,13 +179,15 @@ export default {
   align-items: center;
   justify-content: space-between;
   height: 100%;
-  gap: 20px;
+  gap: 30px;
 }
 
 .header-content h1 {
-  font-size: 24px;
+  font-size: 28px;
   margin: 0;
   flex-shrink: 0;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .user-menu {
@@ -142,15 +198,18 @@ export default {
 .user-dropdown {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   cursor: pointer;
-  padding: 8px 12px;
-  border-radius: 4px;
-  transition: background-color 0.3s;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .user-dropdown:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
 }
 
 .el-menu--horizontal {
@@ -160,18 +219,57 @@ export default {
 
 .el-menu--horizontal .el-menu-item {
   color: white;
-  border-bottom: 2px solid transparent;
+  border-bottom: 3px solid transparent;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 0 20px;
+  transition: all 0.3s ease;
 }
 
 .el-menu--horizontal .el-menu-item:hover,
 .el-menu--horizontal .el-menu-item.is-active {
   background-color: rgba(255, 255, 255, 0.2);
   border-bottom-color: white;
+  transform: translateY(-2px);
 }
 
 .el-main {
-  background-color: #f5f7fa;
+  background-color: rgba(245, 247, 250, 0.95);
   padding: 20px;
   overflow-y: auto;
+}
+
+/* 主题控制按钮 */
+.theme-controls {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 1000;
+}
+
+.control-btn {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.music-btn {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
 }
 </style>

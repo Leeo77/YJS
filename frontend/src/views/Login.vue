@@ -125,39 +125,96 @@ const goToRegister = () => {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+  backdrop-filter: blur(10px);
 }
 
 .login-card {
   width: 100%;
-  max-width: 450px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.95);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .card-header {
   text-align: center;
+  padding: 10px 0;
 }
 
 .card-header h2 {
-  margin: 0 0 8px 0;
+  margin: 0 0 12px 0;
   color: #303133;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .card-header p {
   margin: 0;
   color: #909399;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .register-link {
   text-align: center;
-  font-size: 14px;
+  font-size: 15px;
   color: #606266;
+  margin-top: 10px;
 }
 
 :deep(.el-form-item__label) {
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+:deep(.el-input__inner) {
+  font-size: 15px;
+  padding: 12px 15px;
+}
+
+:deep(.el-button) {
+  font-size: 16px;
+  padding: 14px 20px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+:deep(.el-button:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(64, 158, 255, 0.4);
+}
+
+:deep(.el-card__header) {
+  padding: 30px 20px 20px;
+}
+
+:deep(.el-card__body) {
+  padding: 20px 30px 30px;
+}
+
+:deep(.el-input) {
+  font-size: 15px;
+}
+
+:deep(.el-input__prefix) {
+  font-size: 18px;
 }
 </style>

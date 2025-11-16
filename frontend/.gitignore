@@ -5,3 +5,9 @@ npm-debug.log*
 .env
 .env.local
 .env.*.local
+src/assets/images/*.jpg
+src/assets/images/*.png
+src/assets/images/*.webp
+src/assets/music/*.mp3
+src/assets/music/*.ogg
+src/assets/music/*.wav

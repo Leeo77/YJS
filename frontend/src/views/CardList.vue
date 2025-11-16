@@ -143,7 +143,7 @@ export default {
     const allTags = ref([]);
     const searchQuery = ref('');
     const currentPage = ref(1);
-    const pageSize = ref(20);
+    const pageSize = ref(8);
     const total = ref(0);
     const dialogVisible = ref(false);
     const dialogMode = ref('create');
@@ -157,7 +157,7 @@ export default {
 
     const loadCards = async (page = 1) => {
       try {
-        const response = await api.getCards(page, pageSize.value);
+        const response = await api.getCards(page, 8); // 每页显示8张卡片
         cards.value = response.data;
         total.value = response.pagination.total;
         currentPage.value = page;
@@ -301,53 +301,100 @@ export default {
 
 <style scoped>
 .card-list {
-  max-width: 1400px;
+  max-width: 1600px;
   margin: 0 auto;
 }
 
 .toolbar {
-  margin-bottom: 20px;
+  margin-bottom: 30px;
+}
+
+:deep(.el-input__inner) {
+  font-size: 15px;
+}
+
+:deep(.el-button) {
+  font-size: 15px;
+  padding: 12px 20px;
 }
 
 .card-item {
-  margin-bottom: 20px;
-  height: 280px;
+  margin-bottom: 24px;
+  height: 320px;
   display: flex;
   flex-direction: column;
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.card-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
 }
 
 .card-title {
-  font-weight: bold;
-  font-size: 16px;
+  font-weight: 600;
+  font-size: 18px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   flex: 1;
+  color: #303133;
 }
 
 .card-content {
-  margin-bottom: 10px;
-  line-height: 1.6;
+  margin-bottom: 12px;
+  line-height: 1.8;
   color: #606266;
   flex: 1;
   overflow: hidden;
+  font-size: 15px;
 }
 
 .card-tags {
-  min-height: 28px;
-  margin-bottom: 8px;
+  min-height: 32px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .card-meta {
-  font-size: 12px;
+  font-size: 13px;
   color: #909399;
   border-top: 1px solid #ebeef5;
-  padding-top: 8px;
+  padding-top: 10px;
+}
+
+:deep(.el-card__header) {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(64, 158, 255, 0.05) 0%, rgba(103, 194, 58, 0.05) 100%);
+}
+
+:deep(.el-card__body) {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+:deep(.el-pagination) {
+  justify-content: center;
+  margin-top: 30px;
+}
+
+:deep(.el-pager li) {
+  font-size: 15px;
+  min-width: 36px;
+  height: 36px;
+  line-height: 36px;
 }
 </style>
