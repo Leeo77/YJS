@@ -3,6 +3,7 @@ import { useAuthStore } from '../stores/auth';
 import CardList from '../views/CardList.vue';
 import TagList from '../views/TagList.vue';
 import KnowledgeGraph from '../views/KnowledgeGraph.vue';
+import AIAssistant from '../views/AIAssistant.vue';
 import Login from '../views/Login.vue';
 import Register from '../views/Register.vue';
 
@@ -35,6 +36,12 @@ const routes = [
     path: '/graph',
     name: 'KnowledgeGraph',
     component: KnowledgeGraph,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/ai',
+    name: 'AIAssistant',
+    component: AIAssistant,
     meta: { requiresAuth: true }
   }
 ];

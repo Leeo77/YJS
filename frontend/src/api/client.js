@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const apiClient = axios.create({
   baseURL: process.env.VUE_APP_API_URL || 'http://localhost:3000/api',
-  timeout: 10000,
+  timeout: 60000, // 增加到60秒，用于AI接口
   headers: {
     'Content-Type': 'application/json'
   }

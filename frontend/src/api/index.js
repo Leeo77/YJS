@@ -49,5 +49,15 @@ export default {
   // 获取指定卡片的关联图谱
   getCardGraph(cardId) {
     return apiClient.get(`/graph/card/${cardId}`);
+  },
+
+  // AI精灵 - 生成知识卡片
+  generateKnowledgeCard(data) {
+    return apiClient.post('/ai/generate-card', data);
+  },
+
+  // AI精灵 - 总结标签内容
+  summarizeTagContent(tagId) {
+    return apiClient.post(`/ai/summarize-tag/${tagId}`);
   }
 };

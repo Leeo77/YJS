@@ -11,6 +11,7 @@ const cardsRouter = require('./routes/cards');
 const tagsRouter = require('./routes/tags');
 const searchRouter = require('./routes/search');
 const graphRouter = require('./routes/graph');
+const aiRouter = require('./routes/ai');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -37,6 +38,7 @@ app.use('/api/cards', cardsRouter);
 app.use('/api/tags', tagsRouter);
 app.use('/api/search', searchRouter);
 app.use('/api/graph', graphRouter);
+app.use('/api/ai', aiRouter);
 
 // 错误处理
 app.use((err, req, res, next) => {

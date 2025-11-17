@@ -26,6 +26,10 @@
               <el-icon><Connection /></el-icon>
               <span>知识图谱</span>
             </el-menu-item>
+            <el-menu-item index="/ai">
+              <el-icon><MagicStick /></el-icon>
+              <span>AI精灵</span>
+            </el-menu-item>
           </el-menu>
           <div class="user-menu">
             <el-dropdown>
@@ -204,7 +208,9 @@ body {
   border-radius: 8px;
   transition: all 0.3s ease;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .user-dropdown:hover {
