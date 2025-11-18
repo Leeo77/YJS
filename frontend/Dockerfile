@@ -1,11 +1,13 @@
 # 使用多阶段构建
-FROM node:18-alpine as build-stage
+FROM node:18-alpine3.19 as build-stage
 
 WORKDIR /app
 
+# 复制 package.json 和 node_modules（已在本地安装）
 COPY package*.json ./
-RUN npm ci
+COPY node_modules ./node_modules
 
+# 复制源代码并构建
 COPY . .
 RUN npm run build
 

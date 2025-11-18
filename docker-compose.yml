@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # MySQL数据库
   mysql:
@@ -7,19 +5,26 @@ services:
     container_name: knowledge-cards-mysql
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: your_secure_password
-      MYSQL_DATABASE: knowledge_cards
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-xdd7766.}
+      MYSQL_DATABASE: ${DB_NAME:-knowledge_cards}
+      MYSQL_USER: ${DB_USER:-app_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-xdd7766.}
+      TZ: Asia/Shanghai
     ports:
-      - "3306:3306"
+      - "3307:3306"  # 映射到宿主机 3307 端口，避免与本地 MySQL 冲突
     volumes:
       - mysql_data:/var/lib/mysql
+      # 只执行 init.sql 初始化脚本（包含所有数据）
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     networks:
       - knowledge-cards-network
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      timeout: 20s
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD:-xdd7766.}"]
+      interval: 10s
+      timeout: 5s
       retries: 10
+      start_period: 30s
 
   # 后端API服务
   backend:
@@ -36,11 +41,17 @@ services:
       DB_HOST: mysql
       DB_PORT: 3306
       DB_USER: root
-      DB_PASSWORD: xdd7766.
-      DB_NAME: knowledge_cards
-      CORS_ORIGIN: http://localhost:8080
-      JWT_SECRET: 80bc83f852acbb9d977334abc35658290b9cda5fcbac2dd1f611f449b660d761
-      JWT_EXPIRES_IN: 7d
+      DB_PASSWORD: ${DB_PASSWORD:-xdd7766.}
+      DB_NAME: ${DB_NAME:-knowledge_cards}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      JWT_SECRET: ${JWT_SECRET:-80bc83f852acbb9d977334abc35658290b9cda5fcbac2dd1f611f449b660d761}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+      DEEPSEEK_API_URL: ${DEEPSEEK_API_URL:-https://api.deepseek.com/v1/chat/completions}
+      TZ: Asia/Shanghai
+    dns:
+      - 8.8.8.8
+      - 114.114.114.114
     depends_on:
       mysql:
         condition: service_healthy
@@ -50,7 +61,8 @@ services:
       test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
       interval: 30s
       timeout: 10s
-      retries: 3
+      retries: 5
+      start_period: 40s
 
   # 前端应用
   frontend:
