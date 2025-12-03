@@ -1,5 +1,4 @@
 -- 初始化数据库并插入丰富的测试数据（单个 demo 用户）
--- 使用说明：将此文件挂载到 MySQL 容器并执行，将会清空并重建 `knowledge_cards` 数据库
 
 -- 客户端字符集
 SET NAMES utf8mb4;
